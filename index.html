@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF 페이지</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #fefefe;        /* 배경색 */
+    --btn-color: #0077cc;       /* 버튼 배경색 */
+    --btn-text-color: #ffffff;  /* 버튼 글자색 */
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #333;
+  }
+
+  select {
+    margin: 10px;
+    padding: 6px 12px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    background-color: var(--btn-color);
+    color: var(--btn-text-color);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background-color: #005fa3;
+    transform: translateY(-2px);
+  }
+
+  iframe {
+    margin-top: 20px;
+    width: 80%;
+    height: 80vh;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="title">PDF 열기</h1>
+
+<select id="langSelect">
+  <option value="ko">한국어</option>
+  <option value="en">English</option>
+  <option value="fr">Français</option>
+</select>
+
+<button id="openPdfBtn">PDF 열기</button>
+
+<iframe id="pdfFrame" src=""></iframe>
+
+<script>
+const langTexts = {
+  ko: { title: "PDF 열기", button: "PDF 열기" },
+  en: { title: "Open PDF", button: "Open PDF" },
+  fr: { title: "Ouvrir PDF", button: "Ouvrir PDF" }
+};
+
+const langSelect = document.getElementById("langSelect");
+const title = document.getElementById("title");
+const openBtn = document.getElementById("openPdfBtn");
+const pdfFrame = document.getElementById("pdfFrame");
+
+langSelect.addEventListener("change", () => {
+  const lang = langSelect.value;
+  title.textContent = langTexts[lang].title;
+  openBtn.textContent = langTexts[lang].button;
+});
+
+openBtn.addEventListener("click", () => {
+  pdfFrame.src = "jiwonlee.pdf"; // PDF 파일 경로
+  pdfFrame.style.display = "block";
+});
+</script>
+
+</body>
+</html>
